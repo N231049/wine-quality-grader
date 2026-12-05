@@ -1,6 +1,0 @@
-.venv/
-**/.venv/
-__pycache__/
-*.py[cod]
-backend/model_artifacts/*.joblib
-backend/model_artifacts/metrics.json
