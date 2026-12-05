@@ -1,8 +1,0 @@
-services:
-  - type: web
-    name: wine-quality-grader
-    runtime: python
-    plan: free
-    buildCommand: pip install -r backend/requirements.txt && python backend/train_models.py
-    startCommand: "gunicorn --chdir backend app:app --bind 0.0.0.0:$PORT"
-    healthCheckPath: /
