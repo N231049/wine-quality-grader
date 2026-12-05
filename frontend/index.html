@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Enter wine chemistry measurements and estimate sensory quality using UCI wine data.">
+  <title>Wine Quality Grader</title>
+  <link rel="stylesheet" href="/style.css">
+  <script src="/app.js" defer></script>
+</head>
+<body>
+  <header class="hero">
+    <div class="brand">UCI WINE QUALITY PROJECT</div>
+    <p class="eyebrow">CHEMISTRY-BASED ESTIMATE</p>
+    <h1>Wine Quality Grader</h1>
+    <p class="intro">Enter the chemistry measurements for a wine sample. The model estimates its sensory quality score.</p>
+  </header>
+  <main class="layout">
+    <div id="status" class="status" role="status">Enter the measurements below, then select Estimate quality.</div>
+    <div class="columns">
+      <section class="panel">
+        <h2>Enter wine measurements</h2>
+        <p class="help">Use the values from your lab report. All 11 chemistry fields are required.</p>
+        <form id="wineForm">
+          <div class="selectors">
+            <label>Wine color
+              <select id="wineColor"><option value="Red">Red</option><option value="White">White</option></select>
+            </label>
+            <label>Grading model
+              <select id="modelName"><option value="random_forest">Random Forest</option><option value="decision_tree">Decision Tree</option></select>
+            </label>
+          </div>
+          <div id="fields" class="fields"></div>
+          <button id="submitButton" type="submit">Estimate quality</button>
+        </form>
+      </section>
+      <section class="panel result-panel" aria-live="polite">
+        <p class="eyebrow">RESULT</p>
+        <h2>Your estimated quality</h2>
+        <div id="resultValue" class="result-value">— <span>/ 10</span></div>
+        <div id="resultBand" class="result-band">Waiting for measurements</div>
+        <p id="resultText" class="result-text">The model’s estimate will appear here after you submit the chemistry values.</p>
+        <div id="modelAccuracy" class="accuracy"></div>
+        <p class="disclaimer">This is a model estimate based on recorded UCI sensory scores, not a professional tasting verdict.</p>
+      </section>
+    </div>
+    <footer>
+      <p>The UCI Wine Quality dataset contains red and white Portuguese Vinho Verde samples.</p>
+      <p>Dataset: Cortez et al. (2009), UCI Machine Learning Repository, <a href="https://doi.org/10.24432/C56S3T" target="_blank" rel="noreferrer">DOI 10.24432/C56S3T</a>. CC BY 4.0.</p>
+    </footer>
+  </main>
+</body>
+</html>
